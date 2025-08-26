@@ -18,7 +18,7 @@
             color: #fff;
             min-height: 100vh;
             padding: 20px;
-            padding-bottom: 80px;
+            padding-bottom: 40px;
         }
         
         .container {
@@ -28,7 +28,7 @@
         
         header {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             margin-bottom: 20px;
             padding: 10px 0;
@@ -45,20 +45,9 @@
             margin-right: 10px;
         }
         
-        .user-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background-color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #667eea;
-            font-weight: bold;
-        }
-        
         .welcome {
             margin-bottom: 20px;
+            text-align: center;
         }
         
         .welcome h1 {
@@ -68,6 +57,12 @@
         
         .welcome p {
             opacity: 0.8;
+        }
+        
+        .time-display {
+            font-size: 1rem;
+            margin-top: 5px;
+            opacity: 0.9;
         }
         
         .room-selector {
@@ -180,91 +175,15 @@
             transform: translateX(26px);
         }
         
-        .scenes-section {
-            margin-bottom: 25px;
-        }
-        
-        .section-title {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .see-all {
-            font-size: 0.8rem;
-            opacity: 0.8;
-        }
-        
-        .scenes-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-        
-        .scene-card {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: all 0.3s ease;
-        }
-        
-        .scene-card:active {
-            transform: scale(0.95);
-        }
-        
-        .scene-icon {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-        }
-        
-        .scene-name {
-            font-size: 0.9rem;
-        }
-        
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.9);
-            display: flex;
-            justify-content: space-around;
-            padding: 15px 0;
-            border-top-left-radius: 20px;
-            border-top-right-radius: 20px;
-        }
-        
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: #667eea;
-        }
-        
-        .nav-item.active {
-            color: #764ba2;
-        }
-        
-        .nav-icon {
-            font-size: 1.2rem;
-            margin-bottom: 5px;
-        }
-        
-        .nav-text {
-            font-size: 0.7rem;
-        }
-        
         .temperature-control {
             width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             margin-top: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
         }
         
         .temperature-value {
@@ -278,7 +197,7 @@
         }
         
         @media (max-width: 340px) {
-            .devices-grid, .scenes-grid {
+            .devices-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -289,13 +208,14 @@
         <header>
             <div class="logo">
                 <i class="fas fa-home"></i>
-                <span>智能家居</span>
+                <span>智能家居控制中心</span>
             </div>
         </header>
         
         <div class="welcome">
-            <h1>下午好, 主人!</h1>
+            <h1 id="greeting">下午好!</h1>
             <p>您家有5个设备正在运行中</p>
+            <div class="time-display" id="timeDisplay"></div>
         </div>
         
         <div class="room-selector">
@@ -369,66 +289,54 @@
             </div>
         </div>
         
-        <div class="scenes-section">
-            <div class="section-title">
-                <span>智能场景</span>
-                <span class="see-all">查看全部</span>
-            </div>
-            
-            <div class="scenes-grid">
-                <div class="scene-card">
-                    <div class="scene-icon"><i class="fas fa-film"></i></div>
-                    <div class="scene-name">影院模式</div>
-                </div>
-                
-                <div class="scene-card">
-                    <div class="scene-icon"><i class="fas fa-moon"></i></div>
-                    <div class="scene-name">睡眠模式</div>
-                </div>
-                
-                <div class="scene-card">
-                    <div class="scene-icon"><i class="fas fa-sun"></i></div>
-                    <div class="scene-name">起床模式</div>
-                </div>
-                
-                <div class="scene-card">
-                    <div class="scene-icon"><i class="fas fa-utensils"></i></div>
-                    <div class="scene-name">晚餐模式</div>
-                </div>
-            </div>
-        </div>
-        
         <div class="temperature-control">
             <div class="device-name">客厅温度</div>
             <div class="temperature-value">26°C</div>
             <input type="range" min="16" max="30" value="26" class="temperature-slider">
         </div>
     </div>
-    
-    <div class="bottom-nav">
-        <div class="nav-item active">
-            <div class="nav-icon"><i class="fas fa-home"></i></div>
-            <div class="nav-text">首页</div>
-        </div>
-        
-        <div class="nav-item">
-            <div class="nav-icon"><i class="fas fa-scene"></i></div>
-            <div class="nav-text">场景</div>
-        </div>
-        
-        <div class="nav-item">
-            <div class="nav-icon"><i class="fas fa-chart-bar"></i></div>
-            <div class="nav-text">统计</div>
-        </div>
-        
-        <div class="nav-item">
-            <div class="nav-icon"><i class="fas fa-cog"></i></div>
-            <div class="nav-text">设置</div>
-        </div>
-    </div>
 
     <script>
-        // 简单的交互功能实现
+        // 根据时间更新问候语
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            const greetingElement = document.getElementById('greeting');
+            let greeting;
+            
+            if (hour >= 0 && hour < 5) {
+                greeting = "凌晨好";
+            } else if (hour >= 5 && hour < 8) {
+                greeting = "早上好";
+            } else if (hour >= 8 && hour < 12) {
+                greeting = "上午好";
+            } else if (hour >= 12 && hour < 18) {
+                greeting = "下午好";
+            } else {
+                greeting = "晚上好";
+            }
+            
+            greetingElement.textContent = greeting + "!";
+        }
+        
+        // 更新时间显示
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false 
+            });
+            document.getElementById('timeDisplay').textContent = "当前时间: " + timeString;
+        }
+        
+        // 初始化时间和问候语
+        updateGreeting();
+        updateTime();
+        
+        // 每分钟更新时间
+        setInterval(updateTime, 60000);
+        
+        // 交互功能实现
         document.querySelectorAll('.toggle-switch input').forEach(switchElement => {
             switchElement.addEventListener('change', function() {
                 const card = this.closest('.device-card');
@@ -436,7 +344,7 @@
                 
                 if (this.checked) {
                     card.classList.add('active');
-                    status.textContent = '已开启';
+                    status.textContent = this.id === 'ac-switch' ? '26°C' : '已开启';
                 } else {
                     card.classList.remove('active');
                     status.textContent = '已关闭';
@@ -448,12 +356,6 @@
             room.addEventListener('click', function() {
                 document.querySelector('.room.active').classList.remove('active');
                 this.classList.add('active');
-            });
-        });
-        
-        document.querySelectorAll('.scene-card').forEach(scene => {
-            scene.addEventListener('click', function() {
-                alert('场景已激活: ' + this.querySelector('.scene-name').textContent);
             });
         });
         
